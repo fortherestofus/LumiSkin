@@ -3,15 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --font-primary: "Plus Jakarta Sans", sans-serif;
-  --font-display: "Playfair Display", serif;
-  --font-mono: "IBM Plex Mono", monospace;
-  --font-accent: "Outfit", sans-serif;
+  --font-primary: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-pastel-ivory text-pastel-obsidian selection:bg-pastel-peach/30;
+    @apply bg-pastel-ivory text-pastel-obsidian selection:bg-pastel-peach/40;
     font-family: var(--font-primary);
     overflow-x: hidden;
   }
@@ -21,14 +24,20 @@
   h3,
   .font-display {
     font-family: var(--font-display);
+    /* Instrument Serif ships a single weight — never synthesise a bold. */
+    font-weight: 400;
+    letter-spacing: -0.015em;
   }
 
   .font-mono {
     font-family: var(--font-mono);
   }
 
-  .font-accent {
-    font-family: var(--font-accent);
+  /* Focus ring that survives the glass surfaces. */
+  :focus-visible {
+    outline: 2px solid rgba(13, 13, 18, 0.6);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
@@ -49,17 +58,34 @@
 @layer components {
   /* Glassmorphism System */
   .glass-island {
-    @apply bg-white/40 backdrop-blur-xl border border-white/20 shadow-lg;
+    @apply bg-white/50 backdrop-blur-xl border border-white/30 shadow-lg;
+  }
+
+  /* Nav variant for when the bar is sitting over the obsidian section. */
+  .glass-island-dark {
+    @apply bg-white/10 backdrop-blur-xl border border-white/15 text-pastel-ivory shadow-2xl;
   }
 
   .glass-card {
     @apply bg-white/20 backdrop-blur-lg border border-white/10 shadow-sm rounded-4xl;
   }
-}
 
-/* Magnetic Interaction */
-.magnetic {
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Editorial eyebrow label used above section headings. */
+  .eyebrow {
+    @apply font-mono text-[10px] uppercase tracking-[0.35em] opacity-50;
+  }
+
+  /* Underline that draws in from the left on hover. */
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute left-0 -bottom-1 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-300;
+  }
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
 }
 
 /* Scroll Hide Scrollbar */
@@ -69,4 +95,18 @@
 * {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Respect users who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

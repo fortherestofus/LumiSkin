@@ -2,23 +2,58 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>LumiSkin — Sculpted Harmony</title>
     <meta
       name="description"
-      content="Premium soap cosmetics for a radiant life. Experience organic scrollytelling with LumiSkin."
+      content="Handcrafted botanical soap, sculpted into form. LumiSkin blends rare minerals and organic extracts with clinical precision."
     />
-    <!-- Preconnect to Google Fonts -->
+    <meta name="theme-color" content="#FAF8F5" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LumiSkin — Sculpted Harmony" />
+    <meta
+      property="og:description"
+      content="Handcrafted botanical soap, sculpted into form. Botanical research, sculptural art."
+    />
+    <meta property="og:image" content="/assets/images/og_cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LumiSkin — Sculpted Harmony" />
+    <meta
+      name="twitter:description"
+      content="Handcrafted botanical soap, sculpted into form."
+    />
+    <meta name="twitter:image" content="/assets/images/og_cover.jpg" />
+
+    <!--
+      Type system
+      - Instrument Serif : display. Single-weight, high-contrast editorial serif.
+      - Instrument Sans  : UI + body. Neo-grotesque companion (Suisse Int'l lineage).
+      - IBM Plex Mono    : apothecary/lab annotations.
+    -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&family=Outfit:wght@100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
   </head>
   <body class="bg-pastel-ivory antialiased">
     <div id="root"></div>
+
+    <!--
+      Static stub so Netlify detects the newsletter form at build time.
+      The React form posts to "/" with a matching `form-name` field.
+    -->
+    <form name="newsletter" netlify netlify-honeypot="bot-field" hidden>
+      <input type="email" name="email" />
+      <input type="text" name="bot-field" />
+    </form>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
